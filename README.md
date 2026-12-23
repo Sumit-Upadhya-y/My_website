@@ -1,159 +1,63 @@
-[PORTFOLIO_README.md](https://github.com/user-attachments/files/27814102/PORTFOLIO_README.md)
-<div align="center">
+# Portfolio of Sumit Upadhyay
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=160&section=header&text=Sumit%20Upadhyay%20–%20Portfolio&fontSize=36&fontColor=fff&animation=fadeIn&fontAlignY=38" />
+Live at https://sumit-upadhya-y.github.io/My_website/ in English and [German](https://sumit-upadhya-y.github.io/My_website/?lang=de).
 
-# 🌐 Personal Portfolio Website
+![The start of the page: a headline above a mosaic with one pixel for each of 193,468 cricket deliveries](assets/preview.png)
 
-**A sleek, dark-themed portfolio with live EN ↔ DE language switching**
+The page starts with who I am and where I have worked. The project after that is my IPL auction analysis: every pixel in the picture is one ball, every column one match, from 2008 to 2020. The six queries run in the browser on the full tables, and you can edit them. When a query returns players, their balls light up in the picture.
 
-[![Live Demo](https://img.shields.io/badge/🔗_Live_Demo-000000?style=for-the-badge)](https://sumit-upadhya-y.github.io/My_website/)
-[![Made With HTML](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)](/)
-[![CSS](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)](/)
-[![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
+## Run it
 
-</div>
+Download the folder and open `index.html`. There is nothing to install or build. The page loads fonts, data and SQLite from its own folder and contacts no other server.
 
----
+To publish it, push to `main` with GitHub Pages set to "Deploy from a branch", folder `/ (root)`.
 
-## ✨ Features
+## Files
 
-- 🎨 **Dark data-tech design** — Deep navy background with electric cyan & violet gradients
-- 🌍 **Live EN ↔ DE translation** — One-click German/English toggle, zero external APIs, all 200+ strings translated in-browser
-- ⌨️ **Animated typing hero** — Cycles through job titles in both languages
-- 📊 **Animated skill bars** — Progress bars fire on scroll into view
-- 🏅 **15-cert grid** — All LinkedIn certifications displayed with colour-coded icons
-- 📱 **Fully responsive** — Works on mobile, tablet and desktop
-- ⚡ **Zero dependencies** — No npm, no frameworks, no build step — pure HTML/CSS/JS
-- 🔎 **Scroll-reveal animations** — IntersectionObserver-powered fade-in on every section
-- 🗂️ **6 sections**: Hero · About · Resume · Projects · Certifications · Contact
+```
+index.html            page structure and all English text
+styles.css            colours, type, layout, dark mode, print view
+js/text.js            all German text, and the messages the scripts write
+js/app.js             language switch, the six queries, SQL editor
+js/field.js           the picture
+js/database.js        builds the two tables in SQLite and answers queries
+js/pack.js            unpacks data/ipl.js
+js/sqlite.js          sql.js 1.17.0 (SQLite compiled to WebAssembly)
+data/ipl.js           the deliveries and matches, compressed
+assets/               the picture as an image, share image, icon
+fonts/                Archivo and Sometype Mono
+tools/build_data.py   makes data/ipl.js and assets/field.png from the CSV files
+```
 
----
+## Change something
 
-## 📸 Sections Overview
+English text is in `index.html`. An element with `data-t="sdu1"` has its German version under `sdu1` in `js/text.js`, so change both.
 
-| Section | What's Inside |
-|---------|--------------|
-| **Hero** | Name, animated typing role, LinkedIn & GitHub CTAs, scroll indicator |
-| **About** | Personal card with animated skill bars, tech tags, bio paragraphs |
-| **Resume** | Timeline of work experience + education + certification preview |
-| **Stats** | 12+ projects · 1.5+ years · 15+ certs · 20+ workshops |
-| **Projects** | Job Market SQL · IPL Auction SQL · Fitbit Excel — all linked to GitHub |
-| **Certifications** | Full 15-cert grid with issuer, date, colour-coded category icons |
-| **Contact** | Location · Email · CV download · LinkedIn |
+The email address is in `index.html` four times and the CV link twice. Search and replace.
 
----
+A link that ends in `?lang=de` always opens in German. Without it the page follows the language of the visitor's browser.
 
-## 🚀 Getting Started
+If the data changes, rebuild it (needs Python with Pillow):
 
-No installation or build required.
-
-### Option 1 — Open locally
 ```bash
-# Clone the repo
-git clone https://github.com/Sumit-Upadhya-y/My_website.git
-
-# Open in browser
-open index.html
-# or just double-click index.html
+python3 tools/build_data.py IPL_matches.csv IPL_Ball.csv
 ```
 
-### Option 2 — Deploy to GitHub Pages (recommended)
-```bash
-# 1. Go to your repo Settings → Pages
-# 2. Source: Deploy from a branch
-# 3. Branch: main  /  Folder: / (root)
-# 4. Save — live in ~60 seconds at:
-#    https://Sumit-Upadhya-y.github.io/My_website/
-```
+## Data and queries
 
----
+The CSV files are in [SQL_PROJECT](https://github.com/Sumit-Upadhya-y/SQL_PROJECT), together with the queries I wrote for the course project in 2024, in PostgreSQL. I revised them for this page:
 
-## 🗂️ File Structure
+- Only players who were still active in 2020 are listed.
+- The wicket list counts lbw dismissals, which a typo (`Ibw`) had left out, and stumpings off wides.
+- The batting average charges a dismissal to the player who was out. Before, a run-out at the other end counted against the batter on strike.
+- Byes no longer count against the bowler.
+- All-rounders are ranked on strike rate and balls per wicket together. Before, only the strike rate counted.
+- Lists are sorted on exact values, not on rounded ones.
 
-```
-My_website/
-│
-├── index.html          # ← Single-file app: all HTML + CSS + JS
-└── README.md           # ← This file
-```
+In `ipl_ball` a missing value is the text `NA`, as in the CSV file. In `ipl_matches` it is `NULL`.
 
-> All styles and scripts are embedded in `index.html` for maximum portability — no external files needed.
+The numbers in the Fitbit charts come from [the project workbooks](https://github.com/Sumit-Upadhya-y/Analyzing-Fitbit-Fitness-Tracker-Data-using-EXCEL). The job market project follows [Luke Barousse's SQL course](https://github.com/lukebarousse/SQL_Project_Data_Job_Analysis), and its data and final queries are his.
 
----
+## Licences
 
-## 🌍 Language Toggle
-
-The EN ↔ DE toggle is powered by a hardcoded `i18n` object in plain JavaScript:
-
-```js
-const i18n = {
-  en: { hero_badge: "Available for Werkstudent roles · Trier, Germany", ... },
-  de: { hero_badge: "Offen für Werkstudentenstellen · Trier, Deutschland", ... }
-};
-
-function toggleLang() {
-  currentLang = currentLang === 'en' ? 'de' : 'en';
-  document.querySelectorAll('[data-i18n]').forEach(el => {
-    el.textContent = i18n[currentLang][el.dataset.i18n];
-  });
-}
-```
-
-Every translatable element carries a `data-i18n="key"` attribute. No external API, no latency.
-
----
-
-## 🎨 Design Tokens
-
-| Token | Value | Used For |
-|-------|-------|----------|
-| `--bg` | `#080c14` | Page background |
-| `--accent` | `#00d4ff` | Electric cyan highlights |
-| `--accent2` | `#7c5cfc` | Violet gradient |
-| `--gold` | `#f5c542` | Typing text, grade badges |
-| `--font-h` | Syne | All headings |
-| `--font-b` | DM Sans | Body text |
-| `--font-m` | DM Mono | Labels, chips, code |
-
----
-
-## 🛠️ Built With
-
-- **HTML5** — Semantic structure
-- **CSS3** — Custom properties, Grid, Flexbox, animations, `@keyframes`
-- **Vanilla JavaScript** — i18n engine, typing animation, IntersectionObserver scroll-reveal
-- **Google Fonts** — Syne · DM Sans · DM Mono
-
----
-
-## 📋 Customisation Guide
-
-To adapt this portfolio for yourself, edit these sections in `index.html`:
-
-| What to change | Where |
-|----------------|-------|
-| Name, email, links | `<!-- HEADER -->` section + `i18n` object |
-| Skills & percentages | `.skill-fill` elements in About section |
-| Work experience | `<!-- RESUME -->` timeline items |
-| Projects | `<!-- PROJECTS -->` cards (title, desc, GitHub URL) |
-| Certifications | `<!-- CERTIFICATIONS -->` cert-card items |
-| German translations | `i18n.de` object in `<script>` block |
-
----
-
-## 📄 License
-
-This project is open source under the [MIT License](LICENSE).  
-Feel free to fork, adapt, and use it for your own portfolio — a ⭐ star is appreciated!
-
----
-
-<div align="center">
-
-**Made with 💙 by [Sumit Upadhyay](https://www.linkedin.com/in/sumitupadhyay815)**
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=80&section=footer" />
-
-</div>
+My code is under the [MIT License](LICENSE). sql.js is also MIT (`js/sqlite.LICENSE.txt`). The fonts are under the SIL Open Font License (texts in `fonts/`).
